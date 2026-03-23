@@ -10,13 +10,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
 /* 1. THE SETUP */
-
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
-  background-color: #1e293b; /* Dark slate background for the viewer */
+  background-color: #1e293b; 
   display: grid;
   gap: 20px;
   grid-template-columns: 1fr;
@@ -29,7 +26,7 @@ body {
 /* Base Slide Container */
 .slide-container {
   align-items: flex-start;
-  background-color: #0B1120; /* Very dark modern blue */
+  background-color: #0B1120; 
   border-radius: 8px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   display: flex;
@@ -56,49 +53,25 @@ body {
   z-index: 0;
 }
 
-.slide-container > * {
-  position: relative;
-  z-index: 1;
-}
+.slide-container > * { position: relative; z-index: 1; }
 
 /* 2. CONSISTENT TYPOGRAPHY */
-
-/* Headings Font */
-.slide-container h1,
-.slide-container h2,
-.slide-container h3,
-.slide-container h4,
-.slide-container th {
+.slide-container h1, .slide-container h2, .slide-container h3, .slide-container h4, .slide-container th {
   color: #F8FAFC;
   font-weight: 700;
   font-family: 'Urbanist', sans-serif;
   margin: 0;
 }
 
-.slide-container h1 span,
-.slide-container h2 span,
-.slide-container h3 span {
-  color: #38BDF8; /* Sky Blue accent */
-}
+.slide-container h1 span, .slide-container h2 span, .slide-container h3 span { color: #38BDF8; }
 
-/* Body Text Font */
-.slide-container p,
-.slide-container .subtitle,
-.slide-container li,
-.slide-container td,
-.slide-container .number-label,
-.slide-container cite {
-  color: #CBD5E1; /* Muted Slate */
+.slide-container p, .slide-container .subtitle, .slide-container li, .slide-container td, .slide-container .number-label, .slide-container cite {
+  color: #CBD5E1;
   font-family: 'Urbanist', sans-serif;
   font-weight: 400;
 }
 
-/* Consistent Font Sizes */
-.slide-container h1 {
-  font-size: 70px;
-  line-height: 1.1;
-  margin-bottom: 20px;
-}
+.slide-container h1 { font-size: 70px; line-height: 1.1; margin-bottom: 20px; }
 
 .slide-container .slide-title {
   font-size: 45px;
@@ -111,347 +84,68 @@ body {
   padding-bottom: 15px;
 }
 
-.slide-container h3 {
-  font-size: 28px;
-  margin-bottom: 15px;
-}
-
-.slide-container p,
-.slide-container li,
-.slide-container td {
-  font-size: 20px;
-  line-height: 1.5;
-  margin-bottom: 15px;
-}
-
-.slide-container .subtitle {
-  font-size: 24px;
-  line-height: 1.4;
-  margin: 0 auto;
-  color: #94A3B8;
-}
-
-.slide-container .content-area {
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-  justify-content: center;
-  width: 100%;
-}
+.slide-container h3 { font-size: 28px; margin-bottom: 15px; }
+.slide-container p, .slide-container li, .slide-container td { font-size: 20px; line-height: 1.5; margin-bottom: 15px; }
+.slide-container .subtitle { font-size: 24px; line-height: 1.4; margin: 0 auto; color: #94A3B8; }
+.slide-container .content-area { align-items: center; display: flex; flex-direction: column; flex-grow: 1; justify-content: center; width: 100%; }
 
 /* 3. LAYOUT DEFINITIONS */
+.title-layout { text-align: center; width: 100%; }
 
-/* Title Layout */
-.title-layout {
-  text-align: center;
-  width: 100%;
-}
+.section-title-layout { align-items: center; display: flex; flex-direction: column; height: 100%; justify-content: center; text-align: center; width: 100%; }
+.section-title-layout h2 { font-size: 60px; margin-bottom: 20px; }
+.section-title-layout p { font-size: 24px; margin: 0 auto; max-width: 800px; }
+.section-title-layout hr { background-color: #38BDF8; border: none; height: 4px; margin: 30px auto; width: 120px; }
 
-/* Section Title */
-.section-title-layout {
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  justify-content: center;
-  text-align: center;
-  width: 100%;
-}
+.two-column { align-items: flex-start; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; width: 100%; }
+.two-column.tiled { align-items: stretch; }
+.two-column.tiled > div { background-color: #1E293B; border-radius: 12px; border: 1px solid #334155; padding: 40px; text-align: left; }
+.two-column.tiled h3 { color: #38BDF8; }
+.two-column ul { list-style: none; margin: 0; padding: 0; }
+.two-column li { margin-bottom: 15px; padding-left: 25px; position: relative; }
+.two-column li::before { color: #38BDF8; content: '•'; font-size: 30px; left: 0; position: absolute; top: -6px; }
 
-.section-title-layout h2 {
-  font-size: 60px;
-  margin-bottom: 20px;
-}
+.image-wrapper { border-radius: 12px; height: 380px; max-width: 100%; overflow: hidden; width: 100%; border: 1px solid #334155; }
+.image-wrapper img { height: 100%; max-width: 100%; object-fit: cover; width: 100%; }
+.two-column .image-wrapper img { object-fit: contain; background-color: #0F172A; }
 
-.section-title-layout p {
-  font-size: 24px;
-  margin: 0 auto;
-  max-width: 800px;
-}
+.tiled-content { align-items: stretch; display: flex; gap: 40px; justify-content: center; width: 100%; }
+.tile { align-items: center; background-color: #1E293B; border-radius: 12px; border: 1px solid #334155; display: flex; flex-direction: column; flex: 1; justify-content: flex-start; padding: 35px 25px; text-align: center; }
+.tile .icon { background-color: rgba(56, 189, 248, 0.1); border-radius: 50%; color: #38BDF8; display: flex; font-size: 36px; height: 80px; justify-content: center; align-items: center; margin-bottom: 25px; width: 80px; }
 
-.section-title-layout hr {
-  background-color: #38BDF8;
-  border: none;
-  height: 4px;
-  margin: 30px auto;
-  width: 120px;
-}
+.highlight-numbers-layout { align-items: center; }
+.highlight-numbers-layout > div:first-child { flex: 0 0 40%; text-align: center; }
+.highlight-numbers-layout .number { color: #38BDF8; font-size: 160px; font-weight: 700; font-family: 'Urbanist', sans-serif; line-height: 1; }
+.highlight-numbers-layout .number-label { font-size: 30px; font-weight: 700; color: #F8FAFC; margin-top: 10px; }
 
-/* Two Column Layout */
-.two-column {
-  align-items: flex-start;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 50px;
-  width: 100%;
-}
+.bullet-list { max-width: 1000px; width: 100%; }
+.bullet-list ul { list-style: none; margin: 0; padding: 0; }
+.bullet-list li { background-color: #1E293B; border-radius: 8px; border-left: 4px solid #38BDF8; margin-bottom: 25px; padding: 25px 30px 25px 60px; position: relative; }
+.bullet-list i { color: #38BDF8; font-size: 24px; left: 20px; position: absolute; top: 28px; }
+.bullet-list li strong { color: #F8FAFC; font-weight: 700; display: block; font-size: 22px; margin-bottom: 5px; }
 
-.two-column.tiled {
-  align-items: stretch;
-}
+.slide-container.bleed-image-layout { align-items: start; display: grid; gap: 50px; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
+.slide-container.bleed-image-layout > .content-container { padding: 60px 0 60px 60px; display: flex; flex-direction: column; height: 100%; }
+.slide-container.bleed-image-layout > .image-container { height: 100%; overflow: hidden; width: 100%; }
+.slide-container.bleed-image-layout img.bleed-image-side { display: block; height: 720px; object-fit: cover; object-position: center; width: 100%; }
+.slide-container.bleed-image-layout .bleed-text-side { display: flex; flex-direction: column; justify-content: center; flex-grow: 1; }
 
-.two-column.tiled > div {
-  background-color: #1E293B;
-  border-radius: 12px;
-  border: 1px solid #334155;
-  padding: 40px;
-  text-align: left;
-}
+.table-layout { width: 100%; }
+.table-layout table { border-collapse: collapse; width: 100%; background-color: #1E293B; border-radius: 8px; overflow: hidden; }
+.table-layout th, .table-layout td { border-bottom: 1px solid #334155; padding: 20px 24px; text-align: left; }
+.table-layout th { background-color: rgba(56, 189, 248, 0.1); color: #38BDF8; font-size: 20px; text-transform: uppercase; letter-spacing: 1px; }
+.table-layout tr:last-child td { border-bottom: none; }
 
-.two-column.tiled h3 {
-  color: #38BDF8;
-}
+.qa-layout { margin: 0 auto; text-align: center; width: 100%; align-self: center; }
+.qa-layout h2 { font-size: 80px; margin-bottom: 20px; color: #38BDF8; }
+.qa-layout p { font-size: 26px; }
+.qa-layout .contact-info { color: #94A3B8; font-size: 20px; margin-top: 40px; border-top: 1px solid #334155; padding-top: 20px; display: inline-block; }
 
-.two-column ul {
-  list-style: none; /* Removed default bullets to use custom ones safely */
-  margin: 0;
-  padding: 0;
-}
-
-.two-column li {
-  margin-bottom: 15px;
-  padding-left: 25px;
-  position: relative;
-}
-
-.two-column li::before {
-  color: #38BDF8;
-  content: '•';
-  font-size: 30px;
-  left: 0;
-  position: absolute;
-  top: -6px;
-}
-
-.image-wrapper {
-  border-radius: 12px;
-  height: 380px;
-  max-width: 100%;
-  overflow: hidden;
-  width: 100%;
-  border: 1px solid #334155;
-}
-
-.image-wrapper img {
-  height: 100%;
-  max-width: 100%;
-  object-fit: cover; /* default cover */
-  width: 100%;
-}
-
-.two-column .image-wrapper img {
-  object-fit: contain; /* changed for Image Right Text Left */
-  background-color: #0F172A;
-}
-
-/* Tiled Text With Icons */
-.tiled-content {
-  align-items: stretch;
-  display: flex;
-  gap: 40px;
-  justify-content: center;
-  width: 100%;
-}
-
-.tile {
-  align-items: center;
-  background-color: #1E293B;
-  border-radius: 12px;
-  border: 1px solid #334155;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  justify-content: flex-start;
-  padding: 35px 25px;
-  text-align: center;
-}
-
-.tile .icon {
-  background-color: rgba(56, 189, 248, 0.1);
-  border-radius: 50%;
-  color: #38BDF8;
-  display: flex;
-  font-size: 36px;
-  height: 80px;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 25px;
-  width: 80px;
-}
-
-/* Highlighted Numbers */
-.highlight-numbers-layout {
-  align-items: center;
-}
-
-.highlight-numbers-layout > div:first-child {
-  flex: 0 0 40%;
-  text-align: center;
-}
-
-.highlight-numbers-layout .number {
-  color: #38BDF8;
-  font-size: 160px;
-  font-weight: 700;
-  font-family: 'Urbanist', sans-serif;
-  line-height: 1;
-}
-
-.highlight-numbers-layout .number-label {
-  font-size: 30px;
-  font-weight: 700;
-  color: #F8FAFC;
-  margin-top: 10px;
-}
-
-/* Styled Bullet Points */
-.bullet-list {
-  max-width: 1000px;
-  width: 100%;
-}
-
-.bullet-list ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.bullet-list li {
-  background-color: #1E293B;
-  border-radius: 8px;
-  border-left: 4px solid #38BDF8;
-  margin-bottom: 25px;
-  padding: 25px 30px 25px 60px;
-  position: relative;
-}
-
-.bullet-list i {
-  color: #38BDF8;
-  font-size: 24px;
-  left: 20px;
-  position: absolute;
-  top: 28px;
-}
-
-.bullet-list li strong {
-  color: #F8FAFC;
-  font-weight: 700;
-  display: block;
-  font-size: 22px;
-  margin-bottom: 5px;
-}
-
-/* Bleed Image Right Layout */
-.slide-container.bleed-image-layout {
-  align-items: start;
-  display: grid;
-  gap: 50px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  padding: 0;
-}
-
-.slide-container.bleed-image-layout > .content-container {
-  padding: 60px 0 60px 60px;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-.slide-container.bleed-image-layout > .image-container {
-  height: 100%;
-  overflow: hidden;
-  width: 100%;
-}
-
-.slide-container.bleed-image-layout img.bleed-image-side {
-  display: block;
-  height: 720px;
-  object-fit: cover;
-  object-position: center;
-  width: 100%;
-}
-
-.slide-container.bleed-image-layout .bleed-text-side {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  flex-grow: 1;
-}
-
-/* Table Layout */
-.table-layout {
-  width: 100%;
-}
-
-.table-layout table {
-  border-collapse: collapse;
-  width: 100%;
-  background-color: #1E293B;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.table-layout th,
-.table-layout td {
-  border-bottom: 1px solid #334155;
-  padding: 20px 24px;
-  text-align: left;
-}
-
-.table-layout th {
-  background-color: rgba(56, 189, 248, 0.1);
-  color: #38BDF8;
-  font-size: 20px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.table-layout tr:last-child td {
-  border-bottom: none;
-}
-
-/* Q&A Layout */
-.qa-layout {
-  margin: 0 auto;
-  text-align: center;
-  width: 100%;
-  align-self: center;
-}
-
-.qa-layout h2 {
-  font-size: 80px;
-  margin-bottom: 20px;
-  color: #38BDF8;
-}
-
-.qa-layout p {
-  font-size: 26px;
-}
-
-.qa-layout .contact-info {
-  color: #94A3B8;
-  font-size: 20px;
-  margin-top: 40px;
-  border-top: 1px solid #334155;
-  padding-top: 20px;
-  display: inline-block;
-}
-
-/* Utility Code Block (Custom) */
-.code-block {
-  background-color: #0F172A;
-  border-radius: 6px;
-  color: #A78BFA; /* Purple syntax */
-  font-family: monospace;
-  font-size: 16px;
-  padding: 4px 8px;
-}
-</style>
+.code-block { background-color: #0F172A; border-radius: 6px; color: #A78BFA; font-family: monospace; font-size: 16px; padding: 4px 8px; }
+    </style>
 </head>
 <body>
 
-<!-- Slide 1: Title_Slide -->
 <div class="slide-container" id="slide1">
     <div class="title-layout">
         <h1>Diseño Instruccional:<br><span>Arquitectura Backend</span></h1>
@@ -459,7 +153,6 @@ body {
     </div>
 </div>
 
-<!-- Slide 2: Section_Title -->
 <div class="slide-container" id="slide2">
     <div class="section-title-layout">
         <hr>
@@ -468,7 +161,6 @@ body {
     </div>
 </div>
 
-<!-- Slide 3: Image_Right_Text_Left -->
 <div class="slide-container" id="slide3">
     <h2 class="slide-title">Ingeniería Inversa del Front-end</h2>
     <div class="content-area">
@@ -489,7 +181,6 @@ body {
     </div>
 </div>
 
-<!-- Slide 4: Two_Column_Tiled_Text -->
 <div class="slide-container" id="slide4">
     <h2 class="slide-title">Modelado: PostgreSQL + Prisma</h2>
     <div class="content-area">
@@ -508,7 +199,6 @@ body {
     </div>
 </div>
 
-<!-- Slide 5: Tiled_Text_With_Icons -->
 <div class="slide-container" id="slide5">
     <h2 class="slide-title">Arquitectura NestJS + GraphQL</h2>
     <div class="content-area">
@@ -532,7 +222,6 @@ body {
     </div>
 </div>
 
-<!-- Slide 6: Highlighted_Numbers -->
 <div class="slide-container" id="slide6">
     <h2 class="slide-title">Optimización de Consultas</h2>
     <div class="content-area">
@@ -550,7 +239,6 @@ body {
     </div>
 </div>
 
-<!-- Slide 7: Styled_Bullet_Points -->
 <div class="slide-container" id="slide7">
     <h2 class="slide-title">Refactorización y Resolución de Bugs</h2>
     <div class="content-area">
@@ -564,7 +252,6 @@ body {
     </div>
 </div>
 
-<!-- Slide 8: Bleed_Image_Right -->
 <div class="slide-container bleed-image-layout" id="slide8">
     <div class="content-container">
         <h2 class="slide-title" style="margin-bottom: 20px;">Automatización y Seeding</h2>
@@ -577,14 +264,10 @@ body {
         </div>
     </div>
     <div class="image-container">
-        <img
-            class="bleed-image-side"
-            src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
-            alt="Servidor moderno abstracto">
+        <img class="bleed-image-side" src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Servidor moderno abstracto">
     </div>
 </div>
 
-<!-- Slide 9: Table -->
 <div class="slide-container" id="slide9">
     <h2 class="slide-title">Resumen de Avance Backend</h2>
     <div class="content-area">
@@ -599,12 +282,17 @@ body {
                 </thead>
                 <tbody>
                     <tr>
-                        <td><strong>Modelado DB (PostgreSQL)</strong><br><span style="font-size: 14px; color: #94A3B8;">Tablas, Relaciones y Migraciones</span></td>
+                        <td><strong>Modelado DB (PostgreSQL)</strong><br><span style="font-size: 14px; color: #94A3B8;">Tablas, Relaciones y Migraciones iniciales</span></td>
                         <td style="color: #4ADE80; font-weight: bold;">100% Completado</td>
                         <td>Ninguna</td>
                     </tr>
                     <tr>
-                        <td><strong>API y Endpoints (GraphQL)</strong><br><span style="font-size: 14px; color: #94A3B8;">Queries para Unidades y Temas</span></td>
+                        <td><strong>Expansión de Dominios</strong><br><span style="font-size: 14px; color: #94A3B8;">Nuevos módulos: Estudiantes, Entregas, Rúbricas</span></td>
+                        <td style="color: #4ADE80; font-weight: bold;">100% Integrado</td>
+                        <td>Trabajo Colaborativo</td>
+                    </tr>
+                    <tr>
+                        <td><strong>API y Endpoints (GraphQL)</strong><br><span style="font-size: 14px; color: #94A3B8;">Queries para todos los módulos</span></td>
                         <td style="color: #4ADE80; font-weight: bold;">100% Completado</td>
                         <td>Ninguna</td>
                     </tr>
@@ -619,7 +307,6 @@ body {
     </div>
 </div>
 
-<!-- Slide 10: Resultados del Avance (GraphQL) -->
 <div class="slide-container" id="slide10">
     <h2 class="slide-title">Resultados: API GraphQL Funcional</h2>
     <div class="content-area">
@@ -662,7 +349,6 @@ body {
     </div>
 </div>
 
-<!-- Slide 11: Resultados del Avance (Base de Datos) -->
 <div class="slide-container" id="slide11">
     <h2 class="slide-title">Resultados: Persistencia (Seeding)</h2>
     <div class="content-area">
@@ -685,7 +371,6 @@ body {
     </div>
 </div>
 
-<!-- Slide 12: Resultados del Avance (Arquitectura) -->
 <div class="slide-container" id="slide12">
     <h2 class="slide-title">Resultados: Arquitectura Limpia</h2>
     <div class="content-area">
@@ -714,8 +399,33 @@ export class AppModule {}</div>
     </div>
 </div>
 
-<!-- Slide 13: Siguientes Pasos -->
 <div class="slide-container" id="slide13">
+    <h2 class="slide-title">Expansión: Integración de Nuevos Módulos</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div>
+                <h3><i class="fa-solid fa-user-graduate"></i> Estudiantes y Entregas</h3>
+                <p>Se escaló el modelo para seguimiento académico utilizando la estructura base limpia (<span class="code-block">src/unidad/</span>).</p>
+                <ul>
+                    <li>Modelos <strong>Estudiante</strong> y <strong>Entrega</strong> en Prisma.</li>
+                    <li>Nuevo query: <span class="code-block">estudiantesPorPeriodo</span></li>
+                    <li>Mapeo de matrícula y fechas de entrega de tareas.</li>
+                </ul>
+            </div>
+            <div>
+                <h3><i class="fa-solid fa-award"></i> Rúbricas e Insignias</h3>
+                <p>Implementación del sistema de evaluación y gamificación instruccional.</p>
+                <ul>
+                    <li>Modelo <strong>Rubrica</strong> integrado con <strong>Insignias</strong>.</li>
+                    <li>Nuevos queries: <span class="code-block">rubricasPorPeriodo</span> e <span class="code-block">insignias</span></li>
+                    <li>Registro exitoso en el <span class="code-block">app.module.ts</span>.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide14">
     <div class="qa-layout">
         <h2>Siguientes Pasos</h2>
         <p>A la espera del consumo de Queries por parte del equipo Front-end<br>para alcanzar el 100% de la integración en tiempo real.</p>
