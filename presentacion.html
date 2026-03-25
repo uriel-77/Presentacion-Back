@@ -455,7 +455,7 @@ body {
 <div class="slide-container" id="slide1">
     <div class="title-layout">
         <h1>Diseño Instruccional:<br><span>Arquitectura Backend</span></h1>
-        <p class="subtitle">Reporte de Avance Técnico (80%)<br><br>Autor: Hernández Cortes Carlos Uriel</p>
+        <p class="subtitle">Reporte de Avance Técnico <br><br>Autores: <br> <br> Hernández Cortes Carlos Uriel,<br> Herrera Gomez Ignacio Ivan,<br> Gilberto Méndez Díaz</p>
     </div>
 </div>
 
@@ -714,16 +714,26 @@ export class AppModule {}</div>
     </div>
 </div>
 
-<!-- Slide 13: Siguientes Pasos -->
-<div class="slide-container" id="slide13">
-    <div class="qa-layout">
-        <h2>Siguientes Pasos</h2>
-        <p>A la espera del consumo de Queries por parte del equipo Front-end<br>para alcanzar el 100% de la integración en tiempo real.</p>
-        <div class="contact-info">
-            Repositorio respaldado y actualizado en GitHub
+<div class="slide-container" id="slide14">
+    <h2 class="slide-title">Roadmap Backend: Próximas Fases</h2>
+    <div class="content-area">
+        <p style="font-size: 24px; color: #94A3B8; margin-bottom: 40px; text-align: center; max-width: 900px;">
+            Trabajo arquitectónico y de seguridad a desarrollar en paralelo, avanzando sin dependencia de las interfaces de usuario.
+        </p>
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-code-compare"></i></div>
+                <h3>Mutaciones (CRUD)</h3>
+                <p>Desarrollo de operaciones de escritura en GraphQL. Habilitaremos la lógica para crear, editar y eliminar Unidades, Contenidos y Entregas directamente desde la API.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>Seguridad (JWT)</h3>
+                <p>Implementación de autenticación y Guards de NestJS. Crearemos control de acceso basado en roles para asegurar que solo los Profesores puedan modificar el diseño instruccional.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                <h3>Despliegue a Producción</h3>
+                <p>Configuración de variables de entorno y preparación del servidor para migrar nuestra base de datos y la API de NestJS a un servicio en la nube (ej. Render o Railway).</p>
+            </div>
         </div>
-    </div>
-</div>
-
-</body>
-</html>
