@@ -399,8 +399,58 @@ export class AppModule {}</div>
     </div>
 </div>
 
-<!-- Slide 13: Siguientes Pasos -->
+<<<<<<< HEAD:presentacion.html
+<div class="slide-container" id="slide14">
+    <h2 class="slide-title">Roadmap Backend: Próximas Fases</h2>
+    <div class="content-area">
+        <p style="font-size: 24px; color: #94A3B8; margin-bottom: 40px; text-align: center; max-width: 900px;">
+            Trabajo arquitectónico y de seguridad a desarrollar en paralelo, avanzando sin dependencia de las interfaces de usuario.
+        </p>
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-code-compare"></i></div>
+                <h3>Mutaciones (CRUD)</h3>
+                <p>Desarrollo de operaciones de escritura en GraphQL. Habilitaremos la lógica para crear, editar y eliminar Unidades, Contenidos y Entregas directamente desde la API.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>Seguridad (JWT)</h3>
+                <p>Implementación de autenticación y Guards de NestJS. Crearemos control de acceso basado en roles para asegurar que solo los Profesores puedan modificar el diseño instruccional.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                <h3>Despliegue a Producción</h3>
+                <p>Configuración de variables de entorno y preparación del servidor para migrar nuestra base de datos y la API de NestJS a un servicio en la nube (ej. Render o Railway).</p>
+            </div>
+        </div>
+=======
 <div class="slide-container" id="slide13">
+    <h2 class="slide-title">Expansión: Integración de Nuevos Módulos</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div>
+                <h3><i class="fa-solid fa-user-graduate"></i> Estudiantes y Entregas</h3>
+                <p>Se escaló el modelo para seguimiento académico utilizando la estructura base limpia (<span class="code-block">src/unidad/</span>).</p>
+                <ul>
+                    <li>Modelos <strong>Estudiante</strong> y <strong>Entrega</strong> en Prisma.</li>
+                    <li>Nuevo query: <span class="code-block">estudiantesPorPeriodo</span></li>
+                    <li>Mapeo de matrícula y fechas de entrega de tareas.</li>
+                </ul>
+            </div>
+            <div>
+                <h3><i class="fa-solid fa-award"></i> Rúbricas e Insignias</h3>
+                <p>Implementación del sistema de evaluación y gamificación instruccional.</p>
+                <ul>
+                    <li>Modelo <strong>Rubrica</strong> integrado con <strong>Insignias</strong>.</li>
+                    <li>Nuevos queries: <span class="code-block">rubricasPorPeriodo</span> e <span class="code-block">insignias</span></li>
+                    <li>Registro exitoso en el <span class="code-block">app.module.ts</span>.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide14">
     <div class="qa-layout">
         <h2>Siguientes Pasos</h2>
         <p>A la espera del consumo de Queries por parte del equipo Front-end<br>para alcanzar el 100% de la integración en tiempo real.</p>
@@ -412,3 +462,4 @@ export class AppModule {}</div>
 
 </body>
 </html>
+>>>>>>> 1000d447e6031271e08bd96f7063d936f3106f8d:index.html
